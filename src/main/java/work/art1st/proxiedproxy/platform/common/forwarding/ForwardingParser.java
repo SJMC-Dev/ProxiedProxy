@@ -38,7 +38,13 @@ public class ForwardingParser {
 
     @SneakyThrows
     public static ForwardingParser fromJson(String json, Class<? extends GameProfileWrapper<?>> profileType) {
+        if (json == null || json.isBlank()) {
+            return null;
+        }
         ForwardingParser parser = PPlugin.getGson().fromJson(json, ForwardingParser.class);
+        if (parser == null || parser.profile == null) {
+            return null;
+        }
         parser.gameProfileWrapper = profileType.getDeclaredConstructor().newInstance();
         parser.gameProfileWrapper.setContentFromJsonObject(parser.profile);
         return parser;
